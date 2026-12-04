@@ -1,0 +1,117 @@
+[GlobalSetup]
+page_name = [HX01]
+ledbright = [80]
+screenbright = [80]
+LEDSelectLowLight = [on]
+LowLightLevel = [5]
+long_press_timing = [1]
+WIRELESS_2.4G = [off]
+WIRELESS_ID   = [8]
+WIRELESS_dB   = [6]
+BATTERY_CHARGE= [off]
+group_number = [4]
+display_number_ABC = [abc4]
+display_bank_offset = [1]
+pc_open_num = [0]
+PC_Bank_Select = [1]
+PC_group_0 =
+PC_group_1 =
+PC_group_2 =
+PC_group_3 =
+PC_group_4 =
+PC_group_5 =
+PC_group_6 =
+PC_group_7 =
+PC_group_8 =
+PC_group_9 =
+CC_value_gropnumber =
+tapcountMIN = [20]
+tapcountMAX = [200]
+midithrough = [on]
+externalmidicontrol = [on]
+externalmidicontrolch = [16]
+encoderCH = [1]
+encoderCCnum = [20]
+encoderkeyCCtoggle = [10]
+exp1_CH = [1]
+exp1_CC = [0]
+exp1_min = [0]
+exp1_max = [127]
+exp2_CH = [1]
+exp2_CC = [1]
+exp2_min = [0]
+exp2_max = [127]
+
+# =========================================================
+# PAGE 0 = HX Stomp preset 1 (PC 0)
+# The PC is sent ONLY by the BANK+/BANK- long press (keys 3 and C).
+# The four snapshot keys send CC 69 only (no PC).
+# Layout:   [1 CLEAN ] [2 CRUNCH] [3 TUNER/BANK+]
+#           [A RHYTHM] [B LEAD  ] [C TAP/BANK-  ]
+# =========================================================
+
+# Key 1 (top left): snapshot 1 (CC69 = 0), blue
+[key1]
+keytimes = [1]
+ledmode = [select]
+ledcolor0 = [0x000018][0x000018][0x000018]
+ledcolor1 = [0x0000FF][0x0000FF][0x0000FF]
+short_dw1_name = [CLEAN]
+short_dw1 = [1][CC][69][0]
+
+# Key 2 (top center): snapshot 2 (CC69 = 1), green
+[key2]
+keytimes = [1]
+ledmode = [select]
+ledcolor0 = [0x001800][0x001800][0x001800]
+ledcolor1 = [0x00FF00][0x00FF00][0x00FF00]
+short_dw1_name = [CRUNCH]
+short_dw1 = [1][CC][69][1]
+
+# Key 3 (top right): short = tuner on/off (CC68), long = BANK+ (next page + its PC)
+# Next page is page1 = preset 2 -> PC 1.
+[key3]
+keytimes = [2]
+ledmode = [normal]
+ledcolor0 = [0x151515][0x151515][0x151515]
+ledcolor1 = [0xFFFFFF][0xFFFFFF][0xFFFFFF]
+ledcolor2 = [0x151515][0x151515][0x151515]
+short_up1_name = [TUNER]
+short_up1 = [1][CC][68][127]
+short_up2_name = [TUNER]
+short_up2 = [1][CC][68][0]
+long1_name = [BANK_+]
+long1 = [preset][value_inc] [1][PC][1][-]
+long2_name = [BANK_+]
+long2 = [preset][value_inc] [1][PC][1][-]
+
+# Key A (bottom left): snapshot 3 (CC69 = 2), orange
+[keyA]
+keytimes = [1]
+ledmode = [select]
+ledcolor0 = [0x1A0800][0x1A0800][0x1A0800]
+ledcolor1 = [0xFF5500][0xFF5500][0xFF5500]
+short_dw1_name = [RHYTHM]
+short_dw1 = [1][CC][69][2]
+
+# Key B (bottom center): snapshot 4 (CC69 = 3), red (HX Stomp XL only)
+[keyB]
+keytimes = [1]
+ledmode = [select]
+ledcolor0 = [0x180000][0x180000][0x180000]
+ledcolor1 = [0xFF0000][0xFF0000][0xFF0000]
+short_dw1_name = [LEAD]
+short_dw1 = [1][CC][69][3]
+
+# Key C (bottom right): short = tap tempo (CC64), long = BANK- (previous page + its PC)
+# Previous page wraps around to the last page. With only page0 and page1 that is page1 = PC 1.
+# When you add more pages, change this PC to the number of the last page.
+# The tap is sent on release (short_up) so a long press does not fire a tap.
+[keyC]
+keytimes = [1]
+ledmode = [tap]
+ledcolor1 = [0x00FFFF][0x00FFFF][0x00FFFF]
+short_up1_name = [TAP]
+short_up1 = [1][CC][64][127]
+long1_name = [BANK_-]
+long1 = [preset][value_dec] [1][PC][1][-]

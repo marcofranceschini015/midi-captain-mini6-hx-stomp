@@ -1,0 +1,296 @@
+指令动作及对应名称关键字：short_dwX、short_dwX_name、longX、longX_name、short_upX、short_upX_name、longX_up、longX_up_name
+
+1 PC指令说明
+
+1.1 通用PC指令
+
+[1][PC][0][-]                                  [MIDI通道][PC][指令参数][-]
+
+1.2 PC拓展指令
+
+[1][PC][bank_inc][-]    [1][PC][bank_dec][-]   PC指令组别加/减
+[1][PC][value_inc][-]   [1][PC][value_dec][-]  PC指令数值加/减
+[1][PC][auto0][-]       [1][PC][auto1][-]      PC指令组 数值0/数值1（最大支持9） 注意：配合bank_inc、bank_dec使用
+
+
+2 CC指令说明
+
+2.1 通用CC指令
+
+[1][CC][43][00] 
+[1][CC][10][127]
+
+2.2 CC拓展指令
+
+[1][CC][43][value_inc]  [1][CC][43][value_dec]     CC指令CC 43 数值自动加/减
+[1][CC][43][bank_inc]   [1][CC][43][bank_dec]      CC指令CC 43 组别加/减   注意：需在CC_value_gropnumber中设置好组别参数
+[1][CC][43][auto0] [1][CC][43][auto1]              CC指令组 数值0/1（最大支持9） 注意：需配合bank_inc、bank_dec使用
+[1][CC][43][autotap]                               autotap：自动根据tap最大值最小值计算0-127数值并发送                         
+
+3 Note指令说明
+
+[1][NT][64][127]
+[1][NT][32][00]
+
+
+4 System Ex 指令
+
+[SysEX][01][00][11][20][30][33][127][END]  注意：单条SysEX指令最大长度不可以超过50，指令结束，必须以[END]结尾
+
+
+5 preset指令
+
+[preset][value_inc]      preset 页面数值加
+[preset][value_dec]      preset 页面数值减
+
+
+6 timeengine指令
+
+[timeengine][value_inc]   [timeengine][value_dec]    时间引擎 轨道数值加/减
+[timeengine][begin]                                  时间引擎 当前轨道播放
+[timeengine][stop]				     时间引擎 停止（当处于播放时，则为停止播放；处于录制时，则为停止录制）
+[timeengine][record]				     时间引擎 录制开始
+[timeengine][0]  [timeengine][1]                     时间引擎 轨道切换最大支持99，但需要timeengine文件夹中拥有对应文件
+
+
+7 HID 键盘鼠标模拟指令
+
+7.1 关键字说明： send（发送）、press（按下）、release（抬起）、delay（延时）
+
+[HID][send][ctrl][shift][A][END]      发送指令 注意：必须要以END结尾，单条指令除去ctrl、shift、windows、command、alt、option不可以超过6条
+[HID][press][A][END]                  按住指令                                                   
+[HID][release][A][END]                释放指令
+[HID][delay][50][END]                 延时指令（单位为毫秒）
+
+7.2 支持的指令及对应关键字
+
+7.2.1 字母指令
+
+A-Z、a-z
+注意：当输入的指令只有字母时，程序可以自动区分大小写，例如：[HID][send][P][a][i][n][t][END]，电脑上的按键输出则为 "Paint"
+
+7.2.2 修饰键
+
+shift、ctrl、alt、windows、option、command
+注意：当输入的指令包含修饰键后，字母指令不识别大小写，例如：[HID][send][ctrl][alt][A][END] 和 [HID][send][ctrl][alt][a][END] 等效
+
+7.2.3 功能键
+
+tab、backspace、space、esc、enter、delete、home、end、page_up、page_down、up、down、left、right
+
+F1、F2、F3、F4、F5、F6、F7、F8、F9、F10、F11、F12
+
+7.2.4 鼠标点击指令关键字
+
+mouse_L、mouse_R
+
+7.2.5 多媒体指令
+
+vol_up、vol_down、play_pause、stop、prev_track、next_track
+
+8 CCT指令
+
+[1][CCT][12][127]   按下第一次发送127指令，按下第二次发送0指令
+[1][CCT][12][0]     按下第一次发送0指令，按下第二次发送127指令
+
+9 MIDI System Common 指令
+
+9.1 乐曲位置指针 Song Position Pointer
+
+9.1.1 乐曲位置指针 Song Position Pointer
+
+[SysCmn][SongPP][100]        
+
+9.1.2 乐曲位置指针自加/自减 Song Position Pointer Inc/Dec
+
+[SysCmn][SongPPinc][-]                        
+[SysCmn][SongPPdec][-]                        
+[SysCmn][SongPPreset][-]  //将自动加减数据清0          
+
+
+9.2 乐曲选择 Song Select
+
+9.2.1 乐曲选择 Song Select
+
+[SysCmn][SongSelect][1]             
+
+9.2.2 乐曲选择 自加/自减
+
+[SysCmn][SongSelectInc][-]         
+[SysCmn][SongSelectDec][-]         
+
+10 MIDI RealTime 指令
+
+10.1 开始 start
+
+[realtime][start]
+
+10.2 继续 continue
+
+[realtime][continue]
+
+10.3 停止 stop
+
+[realtime][stop]
+
+10.4 系统复位 system reset
+
+[realtime][systemreset]
+
+
+11 外部MIDI控制指令表
+
+11.1 按键外部指令出发
+
+说明：
+如果keytimes大于1，在发送指令时，必须要包含long_up或short_up,并且short_down/long与long_up或short_up指令间隔需要大于1,ms，否则MIDI Captain按键状态次数不会进行累加处理
+
+11.1.1 key1 按键外部指令触发
+
+CC 1 1 short_down
+CC 1 2 long
+CC 1 3 short_up
+CC 1 4 long_up
+
+11.1.2 key2 按键外部指令触发
+
+CC 2 1 short_down
+CC 2 2 long
+CC 2 3 short_up
+CC 2 4 long_up
+
+11.1.3 key3 按键外部指令触发
+
+CC 3 1 short_down
+CC 3 2 long
+CC 3 3 short_up
+CC 3 4 long_up
+
+11.1.4 key4 按键外部指令触发
+
+CC 4 1 short_down
+CC 4 2 long
+CC 4 3 short_up
+CC 4 4 long_up
+
+11.1.5 key5 按键外部指令触发
+
+CC 5 1 short_down
+CC 5 2 long
+CC 5 3 short_up
+CC 5 4 long_up
+
+11.1.6 keyA 按键外部指令触发
+
+CC 6 1 short_down
+CC 6 2 long
+CC 6 3 short_up
+CC 6 4 long_up
+
+11.1.7 keyB 按键外部指令触发
+
+CC 7 1 short_down
+CC 7 2 long
+CC 7 3 short_up
+CC 7 4 long_up
+
+11.1.8 keyC 按键外部指令触发
+
+CC 8 1 short_down
+CC 8 2 long
+CC 8 3 short_up
+CC 8 4 long_up
+
+11.1.9 keyD 按键外部指令触发
+
+CC 9 1 short_down
+CC 9 2 long
+CC 9 3 short_up
+CC 9 4 long_up
+
+11.1.10 keyE 按键外部指令触发
+
+CC 10 1 short_down
+CC 10 2 long
+CC 10 3 short_up
+CC 10 4 long_up
+
+11.2 TimeEngine功能外部指令切换
+
+11.2.1 TimeEngine begin
+
+CC 16 127
+
+11.2.2 TimeEngine stop
+
+CC 17 127
+
+11.2.3 TimeEngine record
+
+CC 18 127
+
+11.2.4  TimeEngine track切换
+
+CC 19 Value    Value：1-10（超过最大轨道数，不响应）
+
+11.3 preset切换
+
+CC 20 value    Value：0-X（X为最大页面值，超出不响应）
+
+11.4 按键KeyTimes设置
+说明：
+对按键当前keytimes进行重置，重置后的数值会显示在屏幕上，下一次对该按键按下时，发送重置后的keytimes指令，比如设为Key-1，按下key1后，发送keytimes=1的指令。
+灯光颜色会被设置为相应keytimes的前一个ledcolor的颜色。
+
+11.4.1 key1 keytimes设置
+
+CC 21 value（1-10）
+
+11.4.2 key2 keytimes设置
+
+CC 22 value（1-10）
+
+11.4.3 key3 keytimes设置
+
+CC 23 value（1-10）
+
+11.4.4 key4 keytimes设置
+
+CC 24 value（1-10）
+
+11.4.5 key5 keytimes设置
+
+CC 25 value（1-10）
+
+11.4.6 keyA keytimes设置
+
+CC 26 value（1-10）
+
+11.4.7 keyB keytimes设置
+
+CC 27 value（1-10）
+
+11.4.8 keyC keytimes设置
+
+CC 28 value（1-10）
+
+11.4.9 keyD keytimes设置
+
+CC 29 value（1-10）
+
+11.4.10 keyE keytimes设置
+
+CC 30 value（1-10）
+
+11.5 改变按键灯光颜色
+
+说明：仅改变相应按键的灯光颜色，设备不会进行任何保存功能（以下所有数值均为十六进制形式）
+SystemEX 厂商识别码为十六进制：00 04 10
+
+灯光颜色为RGB888编码，需要将6位十六进制数（RRGGBB），按照RR/GG/BB进行拆分，拆分后的数需要除以2，填入对应的位置（MIDI指令不能发送大于0x7F（127）的数值）
+
+[SysEx][0x00][0x04][0x10][按键（1-10）][灯1 Red分量][灯1 Green分量][灯1 Blue分量][灯2 Red分量][灯2 Green分量][灯2 Blue分量][灯3 Red分量][灯3 Green分量][灯3 Blue分量][END]
+
+例如：3个灯光均为颜色为RGB888编码的0xDEB887，控制key1灯光改变
+[SysEx][0x00][0x04][0x10][0x01][0x6F][0x5E][0x43][0x6F][0x5E][0x43][0x6F][0x5E][0x43][END]
+

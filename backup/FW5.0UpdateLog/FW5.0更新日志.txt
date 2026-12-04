@@ -1,0 +1,70 @@
+FW5.0更新日志
+
+1、进入不同模式方法，按住不同按键开机
+
+MIDI Captain Blue/Gold/STD：
+
+“1”按键：进入USBSetup
+“2”按键：进入GeekMode
+“3”按键：进入KPP模式LEVEL1/2
+“A”按键：进入SuperMode
+“C”按键：进入KPP模式LEVEL3
+
+MIDI Captain MINI6：
+
+“1”按键：进入USBSetup
+“3”按键：进入KPP模式LEVEL1/2
+“A”按键：进入SuperMode
+“C”按键：进入KPP模式LEVEL3
+
+MIDI Captain NANO4：
+
+“1”按键：进入USBSetup
+“2”按键：进入KPP模式LEVEL1/2
+“A”按键：进入SuperMode
+“B”按键：进入KPP模式LEVEL3
+
+2、更新总概
+
+本次更新为版本大更新，请按照更新说明进行操作，和以前版本更新存在重大区别!!!更新过程个别计算机可能存在不兼容问题，需要更换一台电脑进行操作。如依然解决不了，请联系yangyida@paintaudio.com。
+
+与本次更新同步发布了“editer.html”网页编辑器，网页编辑器是可以脱机使用的。可以帮助用户更快进行自由配置。但是网页编辑器在每个keytimes下，只能支持4条指令的编辑，更多的指令，更灵活的操作，仍在需要再pageX.txt中进行编辑。网页编辑器仅支持对PC、CC、CCT、NT、preset、TimeEngine、Syetem common、realtime指令进行编辑，HID和systemEX指令需要在pageX.txt中进行编辑。
+
+本次更新，将原本的KPP专用版本合并到主程序中，通过开机方式进行切换。
+
+本次更新，KPP版本中，加入了Tuner功能，将KPP的调音表显示在了MIDI Captain的屏幕上。
+
+完善了MIDI Captain Blue/Gold/STD、MIDI Captain MINI6、NANO4的配置页面记录功能，开机自动进入上一次使用的页面。
+
+将MIDI Captain Blue/Gold/STD的GeekMode原本的16页面扩充到了20页面。
+
+本次更新，解决了以往程序在快速切换页面导致芯片内存溢出，死机的问题。
+
+将屏幕刷新做了独立处理，和按键扫描、指令发送功能进行拆分，屏幕刷新不再影响指令动作。
+
+修复了之前supermode中无法设置电池充电开关的问题。
+
+将normal mode和supermode合二为一，将FW4.0以前的supermode绑定的最右侧两个按键进行配置翻页操作解绑，现在由[preset][value_inc]和[preset][value_dec]指令进行控制，翻页操作可以由用户自由设定。
+
+本次更新加入了shortX_name/longX_name/short_upX_name/longX_name条目，可以给每一次按键动作指令进行命名，并在屏幕上进行显示。
+
+解决了连续发多条指令，指令之间会有较长时间延迟问题。
+
+提高了MIDI Captain Blue/Gold/STD表情端口扫描频率。同时增加了表情口最值最小值设置。
+
+加入了PC bank Select指令，可以支持超过PC 0-127范围的音色切换。
+
+加入了PC_Opennum词条，可以对开机时，autoBANK的PC数值进行设置。
+
+加入了CC指令分组功能，可以通过程序设置CC指令的Value +/-。
+
+加入了tapcountMIN和tapcountMAX关键字，可以设置tap的最大取值和最小取值范围。
+
+在CC指令中加入了autotap功能，解决了GT1000等机器tap需要在控制器端通过两次踩下间隔进行计算然后输出对应value值的功能。
+
+在ledmode中除了原有的noraml、tap、select词条，加入了select1/select2/select3/select4/select5词条，可以提供更多的按键互斥模式。
+
+在原有PC、CC、NT、HID基础上，扩充了System Ex、System Common、realtime等指令，对原有的HID指令集进行了扩充，扩充了部分多媒体指令，可以支持vol_up、vol_down、play_pause、stop、prev_track、next_track指令，将preset、Timeengine功能也作为指令模式嵌入，不再由某一模式绑定。（不支持MTC时间码和MIDI Clock需要连续精准时间的指令）
+
+引入了更多的外部指令控制，详细控制表请见“FW5.0程序指令说明”
+

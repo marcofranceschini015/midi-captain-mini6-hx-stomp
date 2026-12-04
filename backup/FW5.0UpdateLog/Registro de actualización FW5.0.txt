@@ -1,0 +1,48 @@
+# Registro de actualización FW5.0
+## 1. Forma de acceder a distintos modos: encender manteniendo pulsadas diferentes teclas
+### MIDI Captain Blue/Gold/STD
+- Tecla 1: Entrar en USBSetup
+- Tecla 2: Entrar en GeekMode
+- Tecla 3: Entrar en Modo KPP NIVEL 1/2
+- Tecla A: Entrar en SuperMode
+- Tecla C: Entrar en Modo KPP NIVEL 3
+
+### MIDI Captain MINI6
+- Tecla 1: Entrar en USBSetup
+- Tecla 3: Entrar en Modo KPP NIVEL 1/2
+- Tecla A: Entrar en SuperMode
+- Tecla C: Entrar en Modo KPP NIVEL 3
+
+### MIDI Captain NANO4
+- Tecla 1: Entrar en USBSetup
+- Tecla 2: Entrar en Modo KPP NIVEL 1/2
+- Tecla A: Entrar en SuperMode
+- Tecla B: Entrar en Modo KPP NIVEL 3
+
+## 2. Resumen general de la actualización
+Esta es una actualización importante de versión. Siga estrictamente las instrucciones de actualización, ya que presenta diferencias significativas respecto a versiones anteriores.
+Durante el proceso de actualización pueden surgir problemas de incompatibilidad en algunos ordenadores, en ese caso utilice otro equipo. Si el fallo continúa, contacte con: yangyida@paintaudio.com.
+
+Se ha lanzado junto con esta actualización el editor web **editer.html**, que se puede usar sin conexión para realizar configuraciones rápidas y personalizadas.
+El editor web solo permite editar un máximo de 4 comandos por cada keytimes. Para introducir más comandos y realizar ajustes avanzados, edite el archivo pageX.txt.
+Solo es compatible con la edición de comandos PC, CC, CCT, NT, preset, TimeEngine, System common y realtime. Los comandos HID y systemEX deben configurarse en pageX.txt.
+
+1. Las versiones exclusivas de KPP se han integrado en el programa principal, se alternan mediante combinaciones de teclas al encender el dispositivo.
+2. Se añadió la función afinador en el modo KPP, que muestra los datos del afinador en la pantalla del MIDI Captain.
+3. Se optimizó la función de registro de páginas de configuración en todos los modelos; el dispositivo accede automáticamente a la última página usada al encenderse.
+4. Se amplió el número de páginas de GeekMode de 16 a 20 en MIDI Captain Blue/Gold/STD.
+5. Se solucionó el desbordamiento de memoria y bloqueos causados por el cambio rápido de páginas.
+6. El refresco de pantalla se gestiona de forma independiente, separado del escaneo de teclas y el envío de comandos, sin interferir en la ejecución de órdenes.
+7. Corregido el error que impedía configurar el interruptor de carga de batería en SuperMode.
+8. Se unificaron el Modo Normal y SuperMode. Se eliminó la asignación fija de cambio de página en las dos teclas más derechas de versiones anteriores a FW4.0. Ahora el cambio de página se controla con los comandos [preset][value_inc] y [preset][value_dec], totalmente personalizable por el usuario.
+9. Se añadieron los campos shortX_name, longX_name, short_upX_name, long_upX_name, permitiendo nombrar cada acción de tecla y mostrar el nombre en pantalla.
+10. Se redujo el retardo excesivo entre el envío sucesivo de varios comandos.
+11. Se aumentó la frecuencia de escaneo del puerto de expresión en MIDI Captain Blue/Gold/STD y se añadieron ajustes de valor máximo y mínimo.
+12. Se incorporó el comando PC bank Select para admitir cambios de sonidos fuera del rango estándar PC 0-127.
+13. Se agregó el parámetro PC_Opennum para definir el valor PC predeterminado de autoBANK al iniciar el dispositivo.
+14. Nueva función de agrupación de comandos CC, permite ajustar incremento y decremento de valores CC desde el programa.
+15. Se añadieron las palabras clave tapcountMIN y tapcountMAX para establecer el rango de valores del tap tempo.
+16. Función autotap integrada en comandos CC: calcula automáticamente el valor correspondiente según el intervalo entre dos pulsaciones, compatible con dispositivos como GT1000.
+17. Ampliación de modos LED: además de los modos originales normal, tap y select, se añadieron select1 hasta select5 para más lógicas de interacción exclusiva entre teclas.
+18. Se amplió el conjunto de comandos originales PC, CC, NT y HID, incluyendo System Ex, System Common y realtime. Se enriquecieron los comandos multimedia HID: vol_up, vol_down, play_pause, stop, prev_track, next_track. Las funciones preset y TimeEngine pasan a ser modos de comando independientes.(No admite el código de tiempo MTC ni las órdenes MIDI Clock que requieren sincronización temporal continua y precisa)
+19. Compatible con más comandos de control externo. Consulte el documento **Especificaciones de comandos FW5.0** para toda la información detallada.

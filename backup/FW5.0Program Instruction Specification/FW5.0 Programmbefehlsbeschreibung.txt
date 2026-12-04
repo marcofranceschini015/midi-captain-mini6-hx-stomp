@@ -1,0 +1,213 @@
+# Befehlsaktionen und zugehörige Schlüsselwörter
+short_dwX、short_dwX_name、longX、longX_name、short_upX、short_upX_name、longX_up、longX_up_name
+
+## 1 Erläuterung zu PC-Befehlen
+### 1.1 Allgemeine PC-Befehle
+`[1][PC][0][-]`
+[MIDI-Kanal][PC][Befehlsparameter][-]
+
+### 1.2 Erweiterte PC-Befehle
+`[1][PC][bank_inc][-]` / `[1][PC][bank_dec][-]`
+Erhöhen / Verringern der PC-Befehlsgruppe
+
+`[1][PC][value_inc][-]` / `[1][PC][value_dec][-]`
+Erhöhen / Verringern des PC-Befehlswerts
+
+`[1][PC][auto0][-]` / `[1][PC][auto1][-]`
+PC-Gruppenwert 0 / 1 (maximal 9 Werte unterstützt)
+Hinweis: Verwendung in Kombination mit bank_inc und bank_dec
+
+## 2 Erläuterung zu CC-Befehlen
+### 2.1 Allgemeine CC-Befehle
+`[1][CC][43][00]`
+`[1][CC][10][127]`
+
+### 2.2 Erweiterte CC-Befehle
+`[1][CC][43][value_inc]` / `[1][CC][43][value_dec]`
+Automatische Wertsteigerung / -minderung für CC43
+
+`[1][CC][43][bank_inc]` / `[1][CC][43][bank_dec]`
+Gruppenerhöhung / -verringerung für CC43
+Hinweis: Gruppeneinstellungen vorab in CC_value_gropnumber festlegen
+
+`[1][CC][43][auto0]` / `[1][CC][43][auto1]`
+CC-Gruppenwert 0 / 1 (maximal 9 Werte unterstützt)
+Hinweis: Kombinierbar mit bank_inc und bank_dec
+
+`[1][CC][43][autotap]`
+Automatische Berechnung und Übertragung von Werten 0-127 anhand des festgelegten Tap-Wertebereichs
+
+## 3 Erläuterung zu Note-Befehlen
+`[1][NT][64][127]`
+`[1][NT][32][00]`
+
+## 4 System Ex-Befehle
+`[SysEX][01][00][11][20][30][33][127][END]`
+Hinweis: Maximallänge eines einzelnen SysEX-Befehls beträgt 50 Zeichen. Jeder Befehl muss mit [END] abgeschlossen werden.
+
+## 5 Preset-Befehle
+`[preset][value_inc]` Wertsteigerung der Preset-Seite
+`[preset][value_dec]` Wertminderung der Preset-Seite
+
+## 6 Timeengine-Befehle
+`[timeengine][value_inc]` / `[timeengine][value_dec]`
+Erhöhen / Verringern des Spurwerts
+
+`[timeengine][begin]` Wiedergabe der aktuellen Spur starten
+`[timeengine][stop]` Wiedergabe oder Aufzeichnung beenden
+`[timeengine][record]` Aufzeichnung starten
+
+`[timeengine][0]` / `[timeengine][1]` Spur wechseln
+Maximal 99 Spuren nutzbar, zugehörige Dateien im Timeengine-Ordner erforderlich
+
+## 7 HID-Simulation für Tastatur und Maus
+### 7.1 Schlüsselwortdefinitionen
+send (Senden)、press (Drücken)、release (Loslassen)、delay (Verzögerung, Einheit: Millisekunde)
+
+`[HID][send][ctrl][shift][A][END]`
+Hinweis: Abschluss mit [END] erforderlich. Maximal 6 Zusatzbefehle pro Anweisung ohne Modifiziertasten
+
+`[HID][press][A][END]` Taste gedrückt halten
+`[HID][release][A][END]` Taste loslassen
+`[HID][delay][50][END]` Verzögerung einstellen
+
+### 7.2 Unterstützte Befehle
+#### 7.2.1 Buchstaben
+A-Z, a-z
+Ohne Modifiziertasten wird Groß-/Kleinschreibung automatisch erkannt
+
+#### 7.2.2 Modifiziertasten
+shift、ctrl、alt、windows、option、command
+Bei Nutzung von Modifiziertasten wird die Groß-/Kleinschreibung ignoriert
+
+#### 7.2.3 Funktionstasten
+tab、backspace、space、esc、enter、delete、home、end、page_up、page_down、up、down、left、right
+F1 bis F12
+
+#### 7.2.4 Mausbefehle
+mouse_L (Linksklick)、mouse_R (Rechtsklick)
+
+#### 7.2.5 Multimediabefehle
+vol_up、vol_down、play_pause、stop、prev_track、next_track
+
+## 8 CCT-Befehle
+`[1][CCT][12][127]`
+Erster Tastendruck sendet Wert 127, zweiter Druck sendet Wert 0
+
+`[1][CCT][12][0]`
+Erster Tastendruck sendet Wert 0, zweiter Druck sendet Wert 127
+
+## 9 MIDI System Common-Befehle
+### 9.1 Song Position Pointer
+`[SysCmn][SongPP][100]` Position festlegen
+`[SysCmn][SongPPinc][-]` Position erhöhen
+`[SysCmn][SongPPdec][-]` Position verringern
+`[SysCmn][SongPPreset][-]` Positionszähler zurücksetzen
+
+### 9.2 Song Select
+`[SysCmn][SongSelect][1]` Titel auswählen
+`[SysCmn][SongSelectInc][-]` Titel vorwärts wechseln
+`[SysCmn][SongSelectDec][-]` Titel rückwärts wechseln
+
+## 10 MIDI Echtzeitbefehle
+`[realtime][start]` Start
+`[realtime][continue]` Fortfahren
+`[realtime][stop]` Stopp
+`[realtime][systemreset]` Systemrücksetzung
+
+## 11 Externe MIDI-Steuerbefehle
+### 11.1 Externe Auslösung per Tastendruck
+Hinweis:
+Bei keytimes-Werten größer 1 müssen short_up oder long_up enthalten sein. Der Abstand zwischen Niederdrück- und Loslassbefehl muss mehr als 1 ms betragen, sonst erfolgt keine Zählung.
+
+11.1.1 Taste 1
+CC 1 1 short_down
+CC 1 2 long
+CC 1 3 short_up
+CC 1 4 long_up
+
+11.1.2 Taste 2
+CC 2 1 short_down
+CC 2 2 long
+CC 2 3 short_up
+CC 2 4 long_up
+
+11.1.3 Taste 3
+CC 3 1 short_down
+CC 3 2 long
+CC 3 3 short_up
+CC 3 4 long_up
+
+11.1.4 Taste 4
+CC 4 1 short_down
+CC 4 2 long
+CC 4 3 short_up
+CC 4 4 long_up
+
+11.1.5 Taste 5
+CC 5 1 short_down
+CC 5 2 long
+CC 5 3 short_up
+CC 5 4 long_up
+
+11.1.6 Taste A
+CC 6 1 short_down
+CC 6 2 long
+CC 6 3 short_up
+CC 6 4 long_up
+
+11.1.7 Taste B
+CC 7 1 short_down
+CC 7 2 long
+CC 7 3 short_up
+CC 7 4 long_up
+
+11.1.8 Taste C
+CC 8 1 short_down
+CC 8 2 long
+CC 8 3 short_up
+CC 8 4 long_up
+
+11.1.9 Taste D
+CC 9 1 short_down
+CC 9 2 long
+CC 9 3 short_up
+CC 9 4 long_up
+
+11.1.10 Taste E
+CC 10 1 short_down
+CC 10 2 long
+CC 10 3 short_up
+CC 10 4 long_up
+
+### 11.2 Externe Steuerung der TimeEngine
+TimeEngine starten：CC 16 127
+TimeEngine stoppen：CC 17 127
+Aufzeichnung starten：CC 18 127
+Spur wechseln：CC 19 Wert (Bereich 1-10)
+
+### 11.3 Preset-Umschaltung
+CC 20 Wert (Werte über dem Seitenmaximum werden ignoriert)
+
+### 11.4 Einstellung der Tastenzyklen
+Der eingestellte Wert wird angezeigt und bei nächstem Tastendruck aktiviert. Die Leuchtfarbe orientiert sich am vorherigen Zykluswert.
+Taste1：CC 21 Wert (1-10)
+Taste2：CC 22 Wert (1-10)
+Taste3：CC 23 Wert (1-10)
+Taste4：CC 24 Wert (1-10)
+Taste5：CC 25 Wert (1-10)
+TasteA：CC 26 Wert (1-10)
+TasteB：CC 27 Wert (1-10)
+TasteC：CC 28 Wert (1-10)
+TasteD：CC 29 Wert (1-10)
+TasteE：CC 30 Wert (1-10)
+
+### 11.5 Anpassung der Tastenleuchtfarbe
+Keine dauerhafte Speicherung. Herstellerkennung hexadezimal: 00 04 10
+RGB888-Farbwerte aufteilen, Einzelwerte halbieren (maximal zulässiger MIDI-Wert 127)
+
+Format:
+`[SysEx][0x00][0x04][0x10][Taste][Rot1][Grün1][Blau1][Rot2][Grün2][Blau2][Rot3][Grün3][Blau3][END]`
+
+Beispiel Farbwert 0xDEB887 für Taste 1:
+`[SysEx][0x00][0x04][0x10][0x01][0x6F][0x5E][0x43][0x6F][0x5E][0x43][0x6F][0x5E][0x43][END]`

@@ -1,0 +1,301 @@
+Command Actions & Corresponding Name Keywords: short_dwX、short_dwX_name、longX、longX_name、short_upX、short_upX_name、longX_up、longX_up_name
+
+1 PC Command Specification
+
+1.1 General PC Commands
+
+[1][PC][0][-]                        [MIDI Channel][PC][Command Parameter][-]
+
+1.2 Extended PC Commands
+
+[1][PC][bank_inc][-]    [1][PC][bank_dec][-]         PC Command Group +/-
+[1][PC][value_inc][-]   [1][PC][value_dec][-]        PC Command Value +/-
+[1][PC][auto0][-]       [1][PC][auto1][-]            PC Command Group Value 0 / Value 1 (Max support 9)  Note: Use with bank_inc, bank_dec
+
+2 CC Command Specification
+
+2.1 General CC Commands
+
+[1][CC][43][00] 
+[1][CC][10][127]
+
+2.2 Extended CC Commands
+
+[1][CC][43][value_inc]  [1][CC][43][value_dec]    CC Command CC43 Auto Value +/-
+[1][CC][43][bank_inc]   [1][CC][43][bank_dec]     CC Command CC43 Group +/-    Note: Set group parameters in CC_value_groupnumber in advance
+[1][CC][43][auto0] [1][CC][43][auto1]             CC Command Group Value 0/1 (Max support 9)   Note: Use with bank_inc, bank_dec
+[1][CC][43][autotap]                              autotap: Automatically calculate and send values ranging from 0 to 127 based on tap max and min values        
+
+3 Note Command Specification
+
+[1][NT][64][127]
+[1][NT][32][00]
+
+
+4 System Exclusive Command Specification
+
+[SysEX][01][00][11][20][30][33][127][END]  Note: The maximum length of a single SysEX command shall not exceed 50 characters, and all commands must end with [END].
+
+
+5 preset Command Specification
+
+[preset][value_inc]      Preset Page Value Increase
+[preset][value_dec]      Preset Page Value Decrease
+
+
+6 timeengine Command Specification
+
+[timeengine][value_inc]   [timeengine][value_dec]    Time Engine Track Value +/-
+[timeengine][begin]                                  Time Engine Current Track Play
+[timeengine][stop]				     Time Engine Stop (Stop playback if playing; stop recording if recording)
+[timeengine][record]				     Time Engine Record Start
+[timeengine][0]  [timeengine][1]                     Time Engine track switching supports up to 99 tracks, corresponding files must exist in the timeengine folder.
+
+
+7 HID Keyboard & Mouse Emulation Command
+
+7.1 Keyword Description: send(transmit), press(hold down), release(lift up), delay(time delay)
+
+[HID][send][ctrl][shift][A][END]                     Send Command Note: Must end with END. Excluding Ctrl, Shift, Windows, Command, Alt and Option keys, a single command supports no more than 6 keys.
+[HID][press][A][END]                                 Press and Hold Command                                                
+[HID][release][A][END]                               Release Command
+[HID][delay][50][END]                                Delay Command (Unit: Millisecond)
+
+7.2 Supported Commands & Corresponding Keywords
+
+7.2.1 Letter Command
+
+A-Z、a-z
+
+Note: When only letters are entered in commands, the program can automatically distinguish uppercase and lowercase.
+Example: [HID][send][P][a][i][n][t][END] outputs "Paint" on the device.
+
+7.2.2 Modifier Keys
+
+shift、ctrl、alt、windows、option、command
+
+Note: Commands with modifier keys are case-insensitive for letter inputs.
+Example: [HID][send][ctrl][alt][A][END] is equivalent to [HID][send][ctrl][alt][a][END]
+
+7.2.3 Function Keys
+
+tab、backspace、space、esc、enter、delete、home、end、page_up、page_down、up、down、left、right
+
+F1、F2、F3、F4、F5、F6、F7、F8、F9、F10、F11、F12
+
+7.2.4 Mouse Click Command Keywords
+
+mouse_L、mouse_R
+
+7.2.5 Multimedia Common
+
+vol_up、vol_down、play_pause、stop、prev_track、next_track
+
+8 CCT Command Specification 
+
+[1][CCT][12][127]   Send value 127 on first press, send value 0 on second press
+[1][CCT][12][0]     Send value 0 on first press, send value 127 on second press
+
+
+9 MIDI System Commond
+
+9.1 Song Position Pointer
+
+9.1.1 Song Position Pointer
+
+[SysCmn][SongPP][100]        
+
+9.1.2 Song Position Pointer Inc/Dec
+
+[SysCmn][SongPPinc][-]                        
+[SysCmn][SongPPdec][-]                        
+[SysCmn][SongPPreset][-]                Reset auto increment and decrement data to zero    
+
+
+9.2 Song Select
+
+9.2.1 Song Select
+
+[SysCmn][SongSelect][1]             
+
+9.2.2 Song Selection Increment / Decrement
+
+[SysCmn][SongSelectInc][-]         
+[SysCmn][SongSelectDec][-]         
+
+10 MIDI RealTime Command
+
+10.1 start
+
+[realtime][start]
+
+10.2 continue
+
+[realtime][continue]
+
+10.3 stop
+
+[realtime][stop]
+
+10.4 system reset
+
+[realtime][systemreset]
+
+
+11 External MIDI Control Command List
+11.1 External Key Command Trigger
+**Description**:
+If "keytimes" is greater than 1, "long_up" or "short_up" must be included in sent commands. The interval between "short_down/long" and "long_up/short_up" shall be more than 1ms, otherwise MIDI Captain will not accumulate key press counts normally.
+
+11.1.1 Key1 External Command Trigger
+
+CC 1 1 short_down
+CC 1 2 long
+CC 1 3 short_up
+CC 1 4 long_up
+
+11.1.2 Key2 External Command Trigger
+
+CC 2 1 short_down
+CC 2 2 long
+CC 2 3 short_up
+CC 2 4 long_up
+
+11.1.3 Key3 External Command Trigger
+
+CC 3 1 short_down
+CC 3 2 long
+CC 3 3 short_up
+CC 3 4 long_up
+
+11.1.4 Key4 External Command Trigger
+
+CC 4 1 short_down
+CC 4 2 long
+CC 4 3 short_up
+CC 4 4 long_up
+
+11.1.5 Key5 External Command Trigger
+
+CC 5 1 short_down
+CC 5 2 long
+CC 5 3 short_up
+CC 5 4 long_up
+
+11.1.6 KeyA External Command Trigger
+
+CC 6 1 short_down
+CC 6 2 long
+CC 6 3 short_up
+CC 6 4 long_up
+
+11.1.7 KeyB External Command Trigger
+
+CC 7 1 short_down
+CC 7 2 long
+CC 7 3 short_up
+CC 7 4 long_up
+
+11.1.8 KeyC External Command Trigger
+
+CC 8 1 short_down
+CC 8 2 long
+CC 8 3 short_up
+CC 8 4 long_up
+
+11.1.9 KeyD External Command Trigger
+
+CC 9 1 short_down
+CC 9 2 long
+CC 9 3 short_up
+CC 9 4 long_up
+
+11.1.10 KeyE External Command Trigger
+
+CC 10 1 short_down
+CC 10 2 long
+CC 10 3 short_up
+CC 10 4 long_up
+
+11.2 Time Engine Function External Command Switch
+
+11.2.1 Time Engine Begin
+
+CC 16 127
+
+11.2.2 Time Engine Stop
+
+CC 17 127
+
+11.2.3 Time Engine Record
+
+CC 18 127
+
+11.2.4 Time Engine Track Switch
+
+CC 19 Value
+Value: 1-10, no response if exceeding maximum track number
+
+11.3 Preset Switch
+
+CC 20 Value
+Value: 0-X (X = max page number), no response beyond range
+
+11.4 Key KeyTimes Setting
+
+**Description**:
+Reset current key keytimes value, the new value will be displayed on screen. The key will send command with reset keytimes value on next press.
+The key light color will switch to the LED color corresponding to the previous keytimes level.
+
+11.4.1 Key1 KeyTimes Setting
+
+CC 21 Value (1-10)
+
+11.4.2 Key2 KeyTimes Setting
+
+CC 22 Value (1-10)
+
+11.4.3 Key3 KeyTimes Setting
+
+CC 23 Value (1-10)
+
+11.4.4 Key4 KeyTimes Setting
+
+CC 24 Value (1-10)
+
+11.4.5 Key5 KeyTimes Setting
+
+CC 25 Value (1-10)
+
+11.4.6 KeyA KeyTimes Setting
+
+CC 26 Value (1-10)
+
+11.4.7 KeyB KeyTimes Setting
+
+CC 27 Value (1-10)
+
+11.4.8 KeyC KeyTimes Setting
+
+CC 28 Value (1-10)
+
+11.4.9 KeyD KeyTimes Setting
+
+CC 29 Value (1-10)
+
+11.4.10 KeyE KeyTimes Setting
+
+CC 30 Value (1-10)
+
+11.5 Adjust Key Light Color
+
+**Description**: Only change corresponding key light color, no data saving on device. All values below are in hexadecimal.
+SystemEX Manufacturer ID (Hex): 00 04 10
+
+Light color adopts RGB888 format. Split 6-digit hex color code (RRGGBB) into RR, GG, BB separately, divide each component by 2 then fill in positions.
+(MIDI data value cannot exceed 0x7F / 127)
+
+[SysEx][0x00][0x04][0x10][Key Number(1-10)][Light1 Red][Light1 Green][Light1 Blue][Light2 Red][Light2 Green][Light2 Blue][Light3 Red][Light3 Green][Light3 Blue][END]
+
+**Example**: Set all 3 lights of Key1 to color 0xDEB887 (RGB888)
+[SysEx][0x00][0x04][0x10][0x01][0x6F][0x5E][0x43][0x6F][0x5E][0x43][0x6F][0x5E][0x43][END]

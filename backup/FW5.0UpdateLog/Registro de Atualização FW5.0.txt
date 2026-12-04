@@ -1,0 +1,48 @@
+# Registro de Atualização FW5.0
+## 1. Formas de acessar os modos: ligue o aparelho segurando teclas diferentes
+### MIDI Captain Blue/Gold/STD
+- Tecla 1: Acessar USBSetup
+- Tecla 2: Acessar GeekMode
+- Tecla 3: Acessar Modo KPP NÍVEL 1/2
+- Tecla A: Acessar SuperMode
+- Tecla C: Acessar Modo KPP NÍVEL 3
+
+### MIDI Captain MINI6
+- Tecla 1: Acessar USBSetup
+- Tecla 3: Acessar Modo KPP NÍVEL 1/2
+- Tecla A: Acessar SuperMode
+- Tecla C: Acessar Modo KPP NÍVEL 3
+
+### MIDI Captain NANO4
+- Tecla 1: Acessar USBSetup
+- Tecla 2: Acessar Modo KPP NÍVEL 1/2
+- Tecla A: Acessar SuperMode
+- Tecla B: Acessar Modo KPP NÍVEL 3
+
+## 2. Visão geral da atualização
+Esta é uma grande atualização de versão. Siga rigorosamente as instruções de instalação, pois ela possui diferenças significativas em relação às versões anteriores!!!
+Alguns computadores podem apresentar problemas de compatibilidade durante a atualização. Troque de dispositivo se necessário. Caso o erro persista, entre em contato: yangyida@paintaudio.com.
+
+O editor web **editer.html** foi lançado junto com esta atualização e pode ser usado offline para configurações rápidas e personalizadas.
+Este editor suporta apenas até 4 comandos por item keytimes. Para mais comandos e configurações avançadas, edite o arquivo pageX.txt.
+Ele permite editar apenas comandos PC, CC, CCT, NT, preset, TimeEngine, System common e realtime. Comandos HID e systemEX devem ser configurados no pageX.txt.
+
+1. Versões exclusivas do KPP foram integradas ao programa principal, alternáveis por combinação de teclas na inicialização.
+2. Adicionada função de afinador no modo KPP, com exibição dos dados do afinador na tela do MIDI Captain.
+3. Otimizada a gravação de páginas de configuração em todos os modelos; o aparelho abre automaticamente a última página utilizada ao ligar.
+4. Ampliado o número de páginas do GeekMode de 16 para 20 no MIDI Captain Blue/Gold/STD.
+5. Corrigido o estouro de memória e travamentos causados pela troca rápida de páginas.
+6. Atualização de tela tratada de forma independente, separada da varredura de teclas e envio de comandos, sem interferir na execução de funções.
+7. Resolvido erro que impedia configurar a chave de carga da bateria no SuperMode.
+8. Modo Normal e SuperMode foram unificados. Removida a função fixa de troca de páginas nas duas teclas mais à direita das versões anteriores ao FW4.0. A troca de páginas agora é controlada pelos comandos [preset][value_inc] e [preset][value_dec], totalmente configurável pelo usuário.
+9. Incluídos os campos shortX_name, longX_name, short_upX_name, long_upX_name. É possível nomear cada comando de ação da tecla e exibir os nomes na tela.
+10. Reduzido o atraso entre o envio sequencial de vários comandos.
+11. Aumentada a frequência de varredura da porta de expressão no MIDI Captain Blue/Gold/STD e adicionados ajustes de valor máximo e mínimo.
+12. Adicionado comando PC bank Select para troca de timbres fora do intervalo padrão PC 0-127.
+13. Incluído o parâmetro PC_Opennum para definir o valor padrão do autoBANK na inicialização.
+14. Função de agrupamento de comandos CC, permitindo ajuste de aumento e diminuição de valores via software.
+15. Adicionadas as palavras-chave tapcountMIN e tapcountMAX para definir o intervalo de valores do tap tempo.
+16. Função autotap integrada aos comandos CC: calcula automaticamente o valor com base no intervalo entre dois toques, compatível com dispositivos como o GT1000.
+17. Novos modos de LED: além dos modos originais normal, tap e select, foram adicionados select1 a select5 para mais modos de bloqueio de teclas.
+18. Expandido o conjunto de comandos originais (PC, CC, NT, HID), incluindo System Ex, System Common e Realtime. Ampliados comandos multimídia HID: vol_up, vol_down, play_pause, stop, prev_track, next_track. As funções preset e TimeEngine agora funcionam como modos de comando independentes.(Não suporta código de tempo MTC e comandos MIDI Clock que exigem tempo preciso contínuo)
+19. Suporte a mais comandos de controle externo. Consulte o documento **Especificações de Comandos FW5.0** para detalhes completos.

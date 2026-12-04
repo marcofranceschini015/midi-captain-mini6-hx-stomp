@@ -1,0 +1,69 @@
+# FW5.0 Aktualisierungsprotokoll
+1. Zugriff auf verschiedene Modi durch Tastendruck beim Einschalten
+
+**MIDI Captain Blue/Gold/STD**
+Taste „1“: USBSetup aufrufen
+Taste „2“: GeekMode aufrufen
+Taste „3“: KPP-Modus Stufe 1/2 aufrufen
+Taste „A“: SuperMode aufrufen
+Taste „C“: KPP-Modus Stufe 3 aufrufen
+
+**MIDI Captain MINI6**
+Taste „1“: USBSetup aufrufen
+Taste „3“: KPP-Modus Stufe 1/2 aufrufen
+Taste „A“: SuperMode aufrufen
+Taste „C“: KPP-Modus Stufe 3 aufrufen
+
+**MIDI Captain NANO4**
+Taste „1“: USBSetup aufrufen
+Taste „2“: KPP-Modus Stufe 1/2 aufrufen
+Taste „A“: SuperMode aufrufen
+Taste „B“: KPP-Modus Stufe 3 aufrufen
+
+2. Allgemeine Aktualisierungsübersicht
+Dies ist eine umfangreiche Hauptversion. Bitte führen Sie das Update gemäß der Anleitung durch, da es erhebliche Unterschiede zu älteren Versionen gibt!!!
+Bei einzelnen Computern können Kompatibilitätsprobleme auftreten, nutzen Sie in diesem Fall ein anderes Gerät.
+Sollte das Problem weiterhin bestehen, wenden Sie sich an: yangyida@paintaudio.com.
+
+Zusammen mit dem Update wird der Offline-fähige Webeditor „editer.html“ veröffentlicht, der eine schnellere individuelle Konfiguration ermöglicht.
+Pro Tastenzyklus lassen sich im Editor maximal 4 Befehle bearbeiten. Erweiterte Einstellungen müssen weiterhin in der Datei pageX.txt vorgenommen werden.
+Der Editor unterstützt ausschließlich PC-, CC-, CCT-, NT-, Preset-, TimeEngine-, System-Common- und Echtzeitbefehle. HID- und System-Ex-Befehle erfordern eine Bearbeitung in pageX.txt.
+
+Die separate KPP-Version wurde in das Hauptprogramm integriert und lässt sich nun über die Einschalttasten aufrufen.
+Eine Stimmgerät-Funktion wurde ergänzt, die Werte werden direkt auf dem Bildschirm des MIDI Captain angezeigt.
+
+Die Speicherfunktion der Konfigurationsseiten wurde optimiert, das Gerät startet automatisch auf der zuletzt genutzten Seite.
+Die Seitenanzahl des GeekMode bei MIDI Captain Blue/Gold/STD wurde von 16 auf 20 erweitert.
+
+Der Fehler eines Speicherüberlaufs und daraus resultierender Abstürze bei schnellem Seitenwechsel wurde behoben.
+Die Bildschirmaktualisierung wurde unabhängig von Tastenabfrage und Befehlsausführung ausgegliedert, sodass diese keine Beeinträchtigung mehr verursacht.
+
+Der Fehler bei der Einstellung des Akkuladeschalters im SuperMode wurde korrigiert.
+
+Normalmodus und SuperMode wurden zusammengeführt. Die fest zugewiesenen Seitenwechseltasten rechts aus FW4.0 wurden gelöst.
+Die Seitensteuerung erfolgt nun über die Befehle [preset][value_inc] und [preset][value_dec] und kann individuell angepasst werden.
+
+Neue Einträge shortX_name, longX_name, short_upX_name, long_upX_name hinzugefügt, um Tastenaktionen zu benennen und auf dem Display anzuzeigen.
+
+Verzögerungen bei der aufeinanderfolgenden Ausführung mehrerer Befehle wurden reduziert.
+
+Die Abtastrate der Expression-Pedal-Ports bei MIDI Captain Blue/Gold/STD wurde erhöht, zudem lassen sich Minimal- und Maximalwerte festlegen.
+
+Der PC-Bank-Auswahlbefehl wurde ergänzt, um Klangwechsel außerhalb des Bereichs PC 0-127 zu unterstützen.
+
+Der Eintrag PC_Opennum ermöglicht die Festlegung des anfänglichen Auto-Bank-PC-Werts beim Start.
+
+Eine CC-Befehlsgruppenfunktion wurde ergänzt, um Wert-Erhöhung und -Verminderung programmgesteuert einzustellen.
+
+Die Schlüsselwörter tapcountMIN und tapcountMAX dienen zur Definition des Wertebereichs für Tap-Vorgänge.
+
+Die Auto-Tap-Funktion wurde integriert, um Tap-Berechnungen passend für Geräte wie GT1000 umzusetzen.
+
+Zusätzlich zu den Modi normal, tap und select wurden select1 bis select5 ergänzt für erweiterte Tasten-Sperrmodi.
+
+Die Befehlssammlung wurde um System-Ex, System-Common und Echtzeitbefehle erweitert.
+Der HID-Befehlssatz wurde ergänzt um Multimediabefehle: Lautstärke rauf/runter, Wiedergabe/Pause, Stopp, vorheriger/nächster Titel.
+Preset und TimeEngine sind eigenständige Befehlsmodi und nicht mehr an festgelegte Betriebsarten gebunden.
+MTC-Zeitcode und zeitgenaue MIDI-Clock-Befehle werden nicht unterstützt.
+
+Weitere externe Steuerbefehle wurden hinzugefügt, Einzelheiten entnehmen Sie bitte der Anleitung „FW5.0 Befehlsbeschreibung“.

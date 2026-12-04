@@ -1,0 +1,48 @@
+# Journal de mise à jour FW5.0
+## 1. Accès aux différents modes : allumer l'appareil en maintenant différentes touches enfoncées
+### MIDI Captain Blue/Gold/STD
+- Touche 1 : Accéder à USBSetup
+- Touche 2 : Accéder à GeekMode
+- Touche 3 : Accéder au mode KPP NIVEAU 1/2
+- Touche A : Accéder à SuperMode
+- Touche C : Accéder au mode KPP NIVEAU 3
+
+### MIDI Captain MINI6
+- Touche 1 : Accéder à USBSetup
+- Touche 3 : Accéder au mode KPP NIVEAU 1/2
+- Touche A : Accéder à SuperMode
+- Touche C : Accéder au mode KPP NIVEAU 3
+
+### MIDI Captain NANO4
+- Touche 1 : Accéder à USBSetup
+- Touche 2 : Accéder au mode KPP NIVEAU 1/2
+- Touche A : Accéder à SuperMode
+- Touche B : Accéder au mode KPP NIVEAU 3
+
+## 2. Aperçu général de la mise à jour
+Il s’agit d’une mise à jour majeure de version. Veuillez suivre scrupuleusement les consignes de mise à jour, celle-ci présente des différences importantes par rapport aux anciennes versions !!!
+Certains ordinateurs peuvent rencontrer des problèmes d’incompatibilité pendant la mise à jour, veuillez utiliser un autre ordinateur si nécessaire. Si le problème persiste, veuillez contacter : yangyida@paintaudio.com.
+
+L’éditeur web **editer.html** est publié simultanément et peut être utilisé hors connexion pour faciliter la configuration personnalisée rapide.
+Cependant, cet éditeur ne permet d’éditer que 4 instructions au maximum sous chaque keytimes. Pour plus d’instructions et des opérations plus avancées, veuillez effectuer les réglages dans le fichier pageX.txt.
+Il prend uniquement en charge l’édition des instructions PC, CC, CCT, NT, preset, TimeEngine, System common et realtime. Les instructions HID et systemEX doivent être configurées dans pageX.txt.
+
+1. Les versions dédiées KPP sont intégrées au programme principal, accessibles via combinaisons de touches au démarrage.
+2. Fonction accordeur ajoutée au mode KPP, affichage des données de l’accordeur sur l’écran du MIDI Captain.
+3. Amélioration de la fonction d’enregistrement des pages de configuration sur tous les modèles ; l’appareil ouvre automatiquement la dernière page utilisée au démarrage.
+4. Extension des pages GeekMode de 16 à 20 pages sur MIDI Captain Blue/Gold/STD.
+5. Correction du dépassement de mémoire et des plantages du micrologiciel causés par le basculement rapide des pages.
+6. Traitement indépendant du rafraîchissement de l’écran, dissocié de la numérisation des touches et de l’envoi d’instructions, sans perturber l’exécution des commandes.
+7. Correction du bug empêchant le réglage de l’interrupteur de charge de la batterie en mode SuperMode.
+8. Fusion du mode normal et du mode SuperMode. Suppression de l’attribution fixe du basculement de pages aux deux touches les plus à droite (anciennement FW4.0 et inférieurs). Le basculement est désormais contrôlé par les instructions [preset][value_inc] et [preset][value_dec], entièrement paramétrable par l’utilisateur.
+9. Ajout des champs : shortX_name, longX_name, short_upX_name, long_upX_name. Possibilité de nommer chaque action sur touche, les noms s’affichent sur l’écran.
+10. Réduction du délai excessif entre l’envoi de plusieurs instructions consécutives.
+11. Augmentation de la fréquence de balayage du port d’expression sur MIDI Captain Blue/Gold/STD, ajout des réglages de valeur maximale et minimale du port.
+12. Ajout de l’instruction PC bank Select pour prendre en charge les changements de timbres hors plage standard PC 0-127.
+13. Ajout du paramètre PC_Opennum afin de définir la valeur PC par défaut d’autoBANK au démarrage.
+14. Fonction de regroupement des instructions CC, réglage incrémental et décrémental des valeurs CC via le programme.
+15. Ajout des mots-clés tapcountMIN et tapcountMAX pour définir la plage de valeurs du tap tempo.
+16. Fonction autotap intégrée aux instructions CC : calcul automatique de la valeur correspondante selon l’intervalle entre deux appuis, compatible avec les appareils tels que le GT1000.
+17. Extension des modes LED : en plus des modes normal, tap et select originaux, ajout des modes select1 à select5 pour davantage de logiques d’interaction exclusives entre touches.
+18. Élargissement de la gamme d’instructions : ajout des instructions System Ex, System Common et realtime en complément des instructions PC, CC, NT, HID. Enrichissement des instructions multimédias HID : vol_up, vol_down, play_pause, stop, prev_track, next_track. Les fonctions preset et TimeEngine sont intégrées en tant que modes d’instructions indépendants.(Ne prend pas en charge les commandes nécessitant une précision temporelle continue telles que le code temporel MTC et le MIDI Clock.)
+19. Prise en charge de davantage de commandes de contrôle externe. Consultez le document **Spécifications des instructions FW5.0** pour les détails complets.

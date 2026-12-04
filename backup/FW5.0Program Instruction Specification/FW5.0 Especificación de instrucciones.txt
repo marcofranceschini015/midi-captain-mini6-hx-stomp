@@ -1,0 +1,202 @@
+# Especificación de instrucciones del programa
+Acciones de instrucción y palabras clave correspondientes: `short_dwX`、`short_dwX_name`、`longX`、`longX_name`、`short_upX`、`short_upX_name`、`longX_up`、`longX_up_name`
+
+## 1 Especificación de instrucciones PC
+### 1.1 Instrucciones PC generales
+`[1][PC][0][-]`
+`[Canal MIDI][PC][Parámetro de instrucción][-]`
+
+### 1.2 Instrucciones extendidas PC
+`[1][PC][bank_inc][-]` / `[1][PC][bank_dec][-]` : Aumentar / reducir grupo de instrucciones PC
+`[1][PC][value_inc][-]` / `[1][PC][value_dec][-]` : Aumentar / reducir valor de instrucción PC
+`[1][PC][auto0][-]` / `[1][PC][auto1][-]` : Valor 0 / Valor 1 del grupo PC (máximo 9). Nota: Usar junto con `bank_inc` y `bank_dec`
+
+## 2 Especificación de instrucciones CC
+### 2.1 Instrucciones CC generales
+`[1][CC][43][00]`
+`[1][CC][10][127]`
+
+### 2.2 Instrucciones extendidas CC
+`[1][CC][43][value_inc]` / `[1][CC][43][value_dec]` : Incremento / decremento automático del valor CC43
+`[1][CC][43][bank_inc]` / `[1][CC][43][bank_dec]` : Aumentar / reducir grupo CC43. Nota: Configurar parámetros de grupo en `CC_value_gropnumber`
+`[1][CC][43][auto0]` / `[1][CC][43][auto1]` : Valor 0 / 1 del grupo CC (máximo 9). Nota: Usar junto con `bank_inc` y `bank_dec`
+`[1][CC][43][autotap]` : `autotap` calcula automáticamente valores de 0 a 127 según el valor máximo y mínimo de tap y los envía
+
+## 3 Especificación de instrucciones Note
+`[1][NT][64][127]`
+`[1][NT][32][00]`
+
+## 4 Instrucciones System Ex
+`[SysEX][01][00][11][20][30][33][127][END]`
+Nota: La longitud máxima de una instrucción `SysEX` no debe superar 50 caracteres, toda instrucción debe finalizar con `[END]`
+
+## 5 Instrucciones preset
+`[preset][value_inc]` : Aumentar valor de página preset
+`[preset][value_dec]` : Reducir valor de página preset
+
+## 6 Instrucciones timeengine
+`[timeengine][value_inc]` / `[timeengine][value_dec]` : Aumentar / reducir número de pista del motor de tiempo
+`[timeengine][begin]` : Reproducir pista actual del motor de tiempo
+`[timeengine][stop]` : Detener motor de tiempo (detener reproducción o grabación según estado actual)
+`[timeengine][record]` : Iniciar grabación del motor de tiempo
+`[timeengine][0]` / `[timeengine][1]` : Cambiar de pista (máximo 99 pistas, se requieren archivos correspondientes en carpeta timeengine)
+
+## 7 Instrucciones de simulación teclado y ratón HID
+### 7.1 Descripción de palabras clave
+`send` (enviar)、`press` (mantener pulsado)、`release` (soltar)、`delay` (retardo)
+
+`[HID][send][ctrl][shift][A][END]` Instrucción de envío
+Nota: Debe terminar obligatoriamente con `END`. Excluyendo `ctrl`/`shift`/`windows`/`command`/`alt`/`option`, no se admiten más de 6 teclas por instrucción.
+
+`[HID][press][A][END]` Instrucción de pulsación continua
+`[HID][release][A][END]` Instrucción de liberación
+`[HID][delay][50][END]` Instrucción de retardo (unidad: milisegundo)
+
+### 7.2 Instrucciones compatibles y palabras clave
+#### 7.2.1 Instrucciones de letras
+A-Z, a-z
+Nota: Si solo se ingresan letras, el programa distingue automáticamente mayúsculas y minúsculas.
+Ejemplo: `[HID][send][P][a][i][n][t][END]` escribe «Paint» en el equipo.
+
+#### 7.2.2 Teclas modificadoras
+`shift`、`ctrl`、`alt`、`windows`、`option`、`command`
+Nota: Al incluir teclas modificadoras, no se distingue mayúscula ni minúscula.
+Ejemplo: `[HID][send][ctrl][alt][A][END]` es equivalente a `[HID][send][ctrl][alt][a][END]`
+
+#### 7.2.3 Teclas de función
+`tab`、`backspace`、`space`、`esc`、`enter`、`delete`、`home`、`end`、`page_up`、`page_down`、`up`、`down`、`left`、`right`
+F1 ~ F12
+
+#### 7.2.4 Palabras clave clic de ratón
+`mouse_L`、`mouse_R`
+
+#### 7.2.5 Instrucciones multimedia
+`vol_up`、`vol_down`、`play_pause`、`stop`、`prev_track`、`next_track`
+
+## 8 Instrucciones CCT
+`[1][CCT][12][127]` : Enviar valor 127 al primer pulso, enviar 0 al segundo pulso
+`[1][CCT][12][0]` : Enviar valor 0 al primer pulso, enviar 127 al segundo pulso
+
+## 9 Instrucciones MIDI System Common
+### 9.1 Song Position Pointer
+`[SysCmn][SongPP][100]`
+`[SysCmn][SongPPinc][-]` : Incrementar posición de canción
+`[SysCmn][SongPPdec][-]` : Decrementar posición de canción
+`[SysCmn][SongPPreset][-]` : Restablecer datos de incremento y decremento automático
+
+### 9.2 Song Select
+`[SysCmn][SongSelect][1]` : Seleccionar canción
+`[SysCmn][SongSelectInc][-]` : Aumentar número de canción
+`[SysCmn][SongSelectDec][-]` : Reducir número de canción
+
+## 10 Instrucciones MIDI RealTime
+`[realtime][start]` : Iniciar
+`[realtime][continue]` : Continuar
+`[realtime][stop]` : Detener
+`[realtime][systemreset]` : Restablecimiento del sistema
+
+## 11 Tabla de comandos de control MIDI externo
+### 11.1 Activación de comandos externos por tecla
+Explicación:
+Si el valor `keytimes` es mayor a 1, la instrucción debe incluir `long_up` o `short_up`. El intervalo entre `short_down`/`long` y `long_up`/`short_up` debe ser superior a 1ms, de lo contrario MIDI Captain no acumulará los conteos de pulsación.
+
+#### 11.1.1 Activación externa tecla key1
+CC 1 1 short_down
+CC 1 2 long
+CC 1 3 short_up
+CC 1 4 long_up
+
+#### 11.1.2 Activación externa tecla key2
+CC 2 1 short_down
+CC 2 2 long
+CC 2 3 short_up
+CC 2 4 long_up
+
+#### 11.1.3 Activación externa tecla key3
+CC 3 1 short_down
+CC 3 2 long
+CC 3 3 short_up
+CC 3 4 long_up
+
+#### 11.1.4 Activación externa tecla key4
+CC 4 1 short_down
+CC 4 2 long
+CC 4 3 short_up
+CC 4 4 long_up
+
+#### 11.1.5 Activación externa tecla key5
+CC 5 1 short_down
+CC 5 2 long
+CC 5 3 short_up
+CC 5 4 long_up
+
+#### 11.1.6 Activación externa tecla keyA
+CC 6 1 short_down
+CC 6 2 long
+CC 6 3 short_up
+CC 6 4 long_up
+
+#### 11.1.7 Activación externa tecla keyB
+CC 7 1 short_down
+CC 7 2 long
+CC 7 3 short_up
+CC 7 4 long_up
+
+#### 11.1.8 Activación externa tecla keyC
+CC 8 1 short_down
+CC 8 2 long
+CC 8 3 short_up
+CC 8 4 long_up
+
+#### 11.1.9 Activación externa tecla keyD
+CC 9 1 short_down
+CC 9 2 long
+CC 9 3 short_up
+CC 9 4 long_up
+
+#### 11.1.10 Activación externa tecla keyE
+CC 10 1 short_down
+CC 10 2 long
+CC 10 3 short_up
+CC 10 4 long_up
+
+### 11.2 Cambio de funciones TimeEngine mediante comandos externos
+#### 11.2.1 TimeEngine begin
+CC 16 127
+#### 11.2.2 TimeEngine stop
+CC 17 127
+#### 11.2.3 TimeEngine record
+CC 18 127
+#### 11.2.4 Cambio de pista TimeEngine
+CC 19 Value
+Valor: 1-10, sin respuesta si supera el número máximo de pistas
+
+### 11.3 Cambio de preset
+CC 20 value
+Valor: 0-X (X = número máximo de página), sin respuesta fuera de rango
+
+### 11.4 Configuración KeyTimes de teclas
+Explicación:
+Restablece el valor actual `keytimes` de la tecla, el nuevo valor se muestra en pantalla. Al pulsar la tecla de nuevo, se enviará la instrucción con el valor `keytimes` restablecido. El color de luz cambiará al color `ledcolor` correspondiente al nivel anterior de `keytimes`.
+
+11.4.1 Configurar key1 keytimes: CC 21 value (1-10)
+11.4.2 Configurar key2 keytimes: CC 22 value (1-10)
+11.4.3 Configurar key3 keytimes: CC 23 value (1-10)
+11.4.4 Configurar key4 keytimes: CC 24 value (1-10)
+11.4.5 Configurar key5 keytimes: CC 25 value (1-10)
+11.4.6 Configurar keyA keytimes: CC 26 value (1-10)
+11.4.7 Configurar keyB keytimes: CC 27 value (1-10)
+11.4.8 Configurar keyC keytimes: CC 28 value (1-10)
+11.4.9 Configurar keyD keytimes: CC 29 value (1-10)
+11.4.10 Configurar keyE keytimes: CC 30 value (1-10)
+
+### 11.5 Cambiar color de iluminación de teclas
+Explicación: Solo modifica el color de luz, el dispositivo no guarda ningún ajuste. Todos los valores son en formato hexadecimal.
+Código identificador fabricante SystemEX (hexadecimal): 00 04 10
+
+El color usa codificación RGB888: dividir el código hexadecimal de 6 dígitos (RRGGBB) en RR, GG, BB, dividir cada componente entre 2 para rellenar la posición correspondiente (los valores MIDI no pueden superar 0x7F = 127)
+
+`[SysEx][0x00][0x04][0x10][Tecla(1-10)][Componente Rojo1][Verde1][Azul1][Rojo2][Verde2][Azul2][Rojo3][Verde3][Azul3][END]`
+
+Ejemplo: Establecer las 3 luces de key1 en color 0xDEB887 (RGB888)
+`[SysEx][0x00][0x04][0x10][0x01][0x6F][0x5E][0x43][0x6F][0x5E][0x43][0x6F][0x5E][0x43][END]`

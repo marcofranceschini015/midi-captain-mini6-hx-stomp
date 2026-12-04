@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>MIDICAPTAIN BOOT</title>
+<style>
+body{text-align:center;padding:40px;font-family:sans-serif;}
+.btn{padding:12px 30px;font-size:18px;background:#2196F3;color:#fff;border:none;border-radius:6px;cursor:pointer;}
+.info{margin:20px 0;color:#666;}
+</style>
+</head>
+<body>
+<h2>MIDICAPTAIN BOOT</h2>
+<div class="info">流程说明：选择串口 → 自动触发复位跳转BOOT</div>
+<button class="btn" onclick="openRP2Boot()">BOOT</button>
+<pre id="log"></pre>
+
+<script>
+const log = document.getElementById('log');
+let port;
+
+// 核心：1200bps拉起RP2040 Boot
+async function openRP2Boot(){
+    if(!navigator.serial){
+        log.innerText = "当前浏览器不支持Web Serial\n请使用 Chrome / Edge 最新版(Mac/Win通用)";
+        return;
+    }
+    try{
+        // 选择串口设备
+        port = await navigator.serial.requestPort();
+        // 标准RP2040刷机协议：1200波特初始化
+        await port.open({ baudRate: 1200 });
+        log.innerText = "连接成功";
+        
+        // 短延时关闭端口，原生RP2协议触发Bootrom跳转
+        await new Promise(r=>setTimeout(r,800));
+        await port.close();
+        log.innerText += "\n操作完成！检查电脑U盘设备即可";
+    }catch(e){
+        log.innerText = "错误："+e.message;
+    }
+}
+</script>
+</body>
+</html>

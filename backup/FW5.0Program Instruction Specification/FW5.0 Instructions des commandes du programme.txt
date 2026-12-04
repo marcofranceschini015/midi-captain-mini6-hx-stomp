@@ -1,0 +1,202 @@
+Notice des instructions du programme
+Actions des instructions et mots-clés correspondants : `short_dwX`、`short_dwX_name`、`longX`、`longX_name`、`short_upX`、`short_upX_name`、`longX_up`、`longX_up_name`
+
+1 Notice des instructions PC
+1.1 Instructions PC standard
+`[1][PC][0][-]`
+`[Canal MIDI][PC][Paramètre d'instruction][-]`
+
+1.2 Instructions PC étendues
+`[1][PC][bank_inc][-]` / `[1][PC][bank_dec][-]` : Augmentation / diminution du groupe d'instructions PC
+`[1][PC][value_inc][-]` / `[1][PC][value_dec][-]` : Augmentation / diminution de la valeur d'instruction PC
+`[1][PC][auto0][-]` / `[1][PC][auto1][-]` : Valeur 0 / Valeur 1 du groupe PC (max 9). Remarque : À utiliser avec `bank_inc` et `bank_dec`
+
+2 Notice des instructions CC
+2.1 Instructions CC standard
+`[1][CC][43][00]`
+`[1][CC][10][127]`
+
+2.2 Instructions CC étendues
+`[1][CC][43][value_inc]` / `[1][CC][43][value_dec]` : Augmentation / diminution automatique de la valeur CC43
+`[1][CC][43][bank_inc]` / `[1][CC][43][bank_dec]` : Augmentation / diminution du groupe CC43. Remarque : Configurer les paramètres de groupe dans `CC_value_gropnumber`
+`[1][CC][43][auto0]` / `[1][CC][43][auto1]` : Valeur 0 / 1 du groupe CC (max 9). Remarque : À utiliser avec `bank_inc` et `bank_dec`
+`[1][CC][43][autotap]` : `autotap` calcule automatiquement la plage 0-127 selon la valeur maximale et minimale du tap puis l'envoie
+
+3 Notice des instructions Note
+`[1][NT][64][127]`
+`[1][NT][32][00]`
+
+4 Instructions System Ex
+`[SysEX][01][00][11][20][30][33][127][END]`
+Remarque : La longueur maximale d'une seule instruction `SysEX` ne doit pas dépasser 50 caractères, toute instruction doit se terminer par `[END]`
+
+5 Instructions preset
+`[preset][value_inc]` : Augmenter la valeur de page preset
+`[preset][value_dec]` : Diminuer la valeur de page preset
+
+6 Instructions timeengine
+`[timeengine][value_inc]` / `[timeengine][value_dec]` : Augmentation / diminution du numéro de piste du moteur temporel
+`[timeengine][begin]` : Lire la piste actuelle du moteur temporel
+`[timeengine][stop]` : Arrêter le moteur temporel (arrêter la lecture ou l'enregistrement selon l'état)
+`[timeengine][record]` : Démarrer l'enregistrement du moteur temporel
+`[timeengine][0]` / `[timeengine][1]` : Basculer de piste (max 99 pistes, fichiers correspondants requis dans le dossier timeengine)
+
+7 Instructions de simulation clavier et souris HID
+7.1 Définition des mots-clés
+`send` (envoyer)、`press` (maintenir)、`release` (relâcher)、`delay` (délai)
+
+`[HID][send][ctrl][shift][A][END]` Instruction d'envoi
+Remarque : Obligatoirement terminé par `END`. Hors touches `ctrl`/`shift`/`windows`/`command`/`alt`/`option`, pas plus de 6 touches par instruction unique.
+
+[HID][press][A][END]                 Instruction de maintien
+[HID][release][A][END]               Instruction de relâche
+[HID][delay][50][END]                Instruction de délai (unité : milliseconde)
+
+7.2 Instructions prises en charge et mots-clés
+7.2.1 Instructions lettres
+A-Z, a-z
+Remarque            Seules les lettres saisies permettent au programme de différencier automatiquement les majuscules et minuscules.
+Exemple：[HID][send][P][a][i][n][t][END]              saisit « Paint » sur l'ordinateur.
+
+7.2.2 Touches modificatrices
+`shift`、`ctrl`、`alt`、`windows`、`option`、`command`
+Remarque : Les lettres ne distinguent plus la casse en présence de touches modificatrices.
+Exemple : [HID][send][ctrl][alt][A][END]   équivaut à   [HID][send][ctrl][alt][a][END]
+
+7.2.3 Touches de fonction
+`tab`、`backspace`、`space`、`esc`、`enter`、`delete`、`home`、`end`、`page_up`、`page_down`、`up`、`down`、`left`、`right`
+F1 ~ F12
+
+7.2.4 Mots-clés clic souris
+`mouse_L`、`mouse_R`
+
+7.2.5 Instructions multimédia
+`vol_up`、`vol_down`、`play_pause`、`stop`、`prev_track`、`next_track`
+
+8 Instructions CCT
+`[1][CCT][12][127]                            Envoyer 127 au premier appui, envoyer 0 au second appui
+`[1][CCT][12][0]                              Envoyer 0 au premier appui, envoyer 127 au second appui
+
+9 Instructions MIDI System Common
+9.1 Song Position Pointer
+[SysCmn][SongPP][100]
+[SysCmn][SongPPinc][-]                        Augmentation position morceau
+[SysCmn][SongPPdec][-]                        Diminution position morceau
+[SysCmn][SongPPreset][-]                      Réinitialiser les données d'incrémentation/décrémentation automatique
+
+9.2 Song Select
+[SysCmn][SongSelect][1]                       Sélectionner morceau
+[SysCmn][SongSelectInc][-]                    Augmenter numéro de morceau
+[SysCmn][SongSelectDec][-]                    Diminuer numéro de morceau
+
+10 Instructions MIDI RealTime
+[realtime][start]                             Début
+[realtime][continue]                          Continuer
+[realtime][stop]                              Arrêter
+[realtime][systemreset]                       Réinitialisation système
+
+11 Tableau des commandes de contrôle MIDI externe
+11.1 Déclenchement des commandes externes des touches
+Explication :
+Si la valeur `keytimes` est supérieure à 1, l'instruction doit contenir `long_up` ou `short_up`. L'intervalle temporel entre `short_down`/`long` et `long_up`/`short_up` doit être supérieur à 1ms, sinon MIDI Captain ne cumule pas les comptages d'appui.
+
+11.1.1 Déclenchement touche key1
+CC 1 1 short_down
+CC 1 2 long
+CC 1 3 short_up
+CC 1 4 long_up
+
+11.1.2 Déclenchement touche key2
+CC 2 1 short_down
+CC 2 2 long
+CC 2 3 short_up
+CC 2 4 long_up
+
+11.1.3 Déclenchement touche key3
+CC 3 1 short_down
+CC 3 2 long
+CC 3 3 short_up
+CC 3 4 long_up
+
+11.1.4 Déclenchement touche key4
+CC 4 1 short_down
+CC 4 2 long
+CC 4 3 short_up
+CC 4 4 long_up
+
+11.1.5 Déclenchement touche key5
+CC 5 1 short_down
+CC 5 2 long
+CC 5 3 short_up
+CC 5 4 long_up
+
+11.1.6 Déclenchement touche keyA
+CC 6 1 short_down
+CC 6 2 long
+CC 6 3 short_up
+CC 6 4 long_up
+
+11.1.7 Déclenchement touche keyB
+CC 7 1 short_down
+CC 7 2 long
+CC 7 3 short_up
+CC 7 4 long_up
+
+11.1.8 Déclenchement touche keyC
+CC 8 1 short_down
+CC 8 2 long
+CC 8 3 short_up
+CC 8 4 long_up
+
+11.1.9 Déclenchement touche keyD
+CC 9 1 short_down
+CC 9 2 long
+CC 9 3 short_up
+CC 9 4 long_up
+
+11.1.10 Déclenchement touche keyE
+CC 10 1 short_down
+CC 10 2 long
+CC 10 3 short_up
+CC 10 4 long_up
+
+11.2 Commande externe basculement fonction TimeEngine
+11.2.1 TimeEngine begin
+CC 16 127
+11.2.2 TimeEngine stop
+CC 17 127
+11.2.3 TimeEngine record
+CC 18 127
+11.2.4 Basculement piste TimeEngine
+CC 19 Value
+Valeur : 1-10, aucune réponse si dépassement du nombre maximal de pistes
+
+11.3 Basculement preset
+CC 20 value
+Valeur : 0-X (X = numéro maximal de page), aucune réponse hors plage
+
+11.4 Réglage KeyTimes des touches
+Explication :
+Réinitialise la valeur `keytimes` de la touche, la nouvelle valeur s'affiche sur l'écran. La touche enverra la commande avec la valeur `keytimes` définie au prochain appui. La couleur de voyant passe à la couleur `ledcolor` correspondant au niveau `keytimes` précédent.
+
+11.4.1 Réglage key1 keytimes : CC 21 value (1-10)
+11.4.2 Réglage key2 keytimes : CC 22 value (1-10)
+11.4.3 Réglage key3 keytimes : CC 23 value (1-10)
+11.4.4 Réglage key4 keytimes : CC 24 value (1-10)
+11.4.5 Réglage key5 keytimes : CC 25 value (1-10)
+11.4.6 Réglage keyA keytimes : CC 26 value (1-10)
+11.4.7 Réglage keyB keytimes : CC 27 value (1-10)
+11.4.8 Réglage keyC keytimes : CC 28 value (1-10)
+11.4.9 Réglage keyD keytimes : CC 29 value (1-10)
+11.4.10 Réglage keyE keytimes : CC 30 value (1-10)
+
+11.5 Modifier la couleur des voyants des touches
+Explication : Modifie uniquement la couleur du voyant sans sauvegarde sur l'appareil. Toutes les valeurs ci-dessous sont en hexadécimal.
+ID fabricant SystemEX (hexadécimal) : 00 04 10
+
+Couleur au format RGB888 : séparer le code hexadécimal à 6 chiffres (RRGGBB) en RR, GG, BB, diviser chaque composante par 2 puis renseigner les valeurs (les données MIDI ne peuvent pas dépasser 0x7F soit 127)
+
+`[SysEx][0x00][0x04][0x10][Touche(1-10)][Composante Rouge1][Vert1][Bleu1][Rouge2][Vert2][Bleu2][Rouge3][Vert3][Bleu3][END]`
+
+Exemple : Définir les 3 voyants de key1 en couleur 0xDEB887 (RGB888)
+`[SysEx][0x00][0x04][0x10][0x01][0x6F][0x5E][0x43][0x6F][0x5E][0x43][0x6F][0x5E][0x43][END]`
